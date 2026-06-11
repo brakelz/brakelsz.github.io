@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航作品集 | 啊凡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        /* 快捷导航区 */
+        .links-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid white;
+            padding-left: 1rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .card-desc {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .card-arrow {
+            color: #667eea;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        .nav-card:hover .card-arrow {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* 作品展示区 */
+        .showcase-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .project-preview {
+            height: 160px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .project-info {
+            padding: 1rem;
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-desc {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #667eea;
+        }
+
+        /* 社交链接区 */
+        .social-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            color: #667eea;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            background: #667eea;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .links-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 - 点击头像可回到首页 -->
+        <div class="header">
+            <div class="avatar" onclick="location.href='/'">🎨</div>
+            <h1>啊凡</h1>
+            <p>创作者 · 设计师 · 开发者 · 用代码和设计连接世界</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 快捷导航区 - 把这些链接改成你自己的真实链接 -->
+        <!-- ============================================ -->
+        <div class="links-section">
+            <div class="section-title">
+                🔗 快捷导航
+            </div>
+            <div class="links-grid">
+                <!-- 技术博客 -->
+                <a href="https://blog.csdn.net/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">📝</div>
+                    <div class="card-content">
+                        <div class="card-title">技术博客</div>
+                        <div class="card-desc">前端开发 · 设计心得</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+                <!-- 掘金社区 -->
+                <a href="https://juejin.cn/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">⛏️</div>
+                    <div class="card-content">
+                        <div class="card-title">掘金社区</div>
+                        <div class="card-desc">技术文章 · 学习交流</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+                <!-- 知乎专栏 -->
+                <a href="https://www.zhihu.com/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">💡</div>
+                    <div class="card-content">
+                        <div class="card-title">知乎专栏</div>
+                        <div class="card-desc">深度思考 · 知识分享</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+                <!-- B站空间 -->
+                <a href="https://space.bilibili.com/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">📺</div>
+                    <div class="card-content">
+                        <div class="card-title">B站空间</div>
+                        <div class="card-desc">视频教程 · 创作日常</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+                <!-- 在线简历 -->
+                <a href="https://www.jianli.com/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">📄</div>
+                    <div class="card-content">
+                        <div class="card-title">在线简历</div>
+                        <div class="card-desc">工作经历 · 项目经验</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+                <!-- 作品商店 -->
+                <a href="https://www.zcool.com.cn/" target="_blank" class="nav-card" rel="noopener noreferrer">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-content">
+                        <div class="card-title">作品商店</div>
+                        <div class="card-desc">原创设计 · 资源下载</div>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 作品展示区 - 把这些链接改成你的作品链接 -->
+        <!-- ============================================ -->
+        <div class="showcase-section">
+            <div class="section-title">
+                🚀 精选作品
+            </div>
+            <div class="projects-grid">
+                <a href="https://github.com/你的用户名/项目1" target="_blank" class="project-card" rel="noopener noreferrer">
+                    <div class="project-preview">🏔️</div>
+                    <div class="project-info">
+                        <div class="project-title">山居博客主题</div>
+                        <div class="project-desc">为写作而生的极简博客模板</div>
+                        <div class="project-tags">
+                            <span class="tag">主题设计</span>
+                            <span class="tag">Hexo</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://github.com/你的用户名/项目2" target="_blank" class="project-card" rel="noopener noreferrer">
+                    <div class="project-preview">📱</div>
+                    <div class="project-info">
+                        <div class="project-title">天气助手</div>
+                        <div class="project-desc">优雅的天气应用UI概念</div>
+                        <div class="project-tags">
+                            <span class="tag">UI设计</span>
+                            <span class="tag">Figma</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://github.com/你的用户名/项目3" target="_blank" class="project-card" rel="noopener noreferrer">
+                    <div class="project-preview">🛒</div>
+                    <div class="project-info">
+                        <div class="project-title">悦选商城</div>
+                        <div class="project-desc">现代电商平台完整方案</div>
+                        <div class="project-tags">
+                            <span class="tag">UX设计</span>
+                            <span class="tag">原型</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://github.com/你的用户名/项目4" target="_blank" class="project-card" rel="noopener noreferrer">
+                    <div class="project-preview">🎵</div>
+                    <div class="project-info">
+                        <div class="project-title">音悦流</div>
+                        <div class="project-desc">音乐播放器界面设计</div>
+                        <div class="project-tags">
+                            <span class="tag">动效</span>
+                            <span class="tag">交互</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 社交链接区 - 把这些链接改成你的社交账号 -->
+        <!-- ============================================ -->
+        <div class="social-section">
+            <div class="section-title" style="border-left: none; justify-content: center;">
+                🌐 找到我
+            </div>
+            <div class="social-icons">
+                <a href="mailto:你的邮箱@example.com" class="social-icon" title="邮箱">📧</a>
+                <a href="https://github.com/你的用户名" target="_blank" class="social-icon" title="GitHub" rel="noopener noreferrer">🐙</a>
+                <a href="https://www.zhihu.com/people/你的ID" target="_blank" class="social-icon" title="知乎" rel="noopener noreferrer">💡</a>
+                <a href="https://space.bilibili.com/你的UID" target="_blank" class="social-icon" title="B站" rel="noopener noreferrer">📺</a>
+                <a href="https://juejin.cn/user/你的ID" target="_blank" class="social-icon" title="掘金" rel="noopener noreferrer">⛏️</a>
+                <a href="https://www.instagram.com/你的ID/" target="_blank" class="social-icon" title="Instagram" rel="noopener noreferrer">📷</a>
+            </div>
+            <p style="color: rgba(255,255,255,0.8); margin-top: 1.5rem; font-size: 0.85rem;">
+                👋 点击卡片即可跳转 · 欢迎交流合作
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 啊凡 · 导航作品集 | 所有链接均可点击跳转</p>
+        </div>
+    </div>
+</body>
+</html>
